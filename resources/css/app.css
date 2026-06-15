@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ELDEN RING — тёмная готическая тема
+   ============================================================ */
+:root {
+    --er-bg:          #0d0b08;
+    --er-surface:     #1b1710;
+    --er-surface-2:   #221d14;
+    --er-border:      #4a3f29;
+    --er-gold:        #c8a44d;
+    --er-gold-bright: #e7cd84;
+    --er-text:        #ded3ba;
+    --er-text-dim:    #9b8f73;
+    --er-danger:      #9c3024;
+}
+
+body {
+    background-color: var(--er-bg);
+    background-image: radial-gradient(ellipse at top, #1a160e 0%, var(--er-bg) 60%);
+    background-attachment: fixed;
+    color: var(--er-text);
+    font-family: 'EB Garamond', Georgia, serif;
+}
+
+h1, h2, h3 { font-family: 'Cinzel', serif; letter-spacing: 0.03em; }
+
+.er-card {
+    background-color: var(--er-surface);
+    border: 1px solid var(--er-border);
+    border-radius: 0.25rem;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.er-title {
+    font-family: 'Cinzel', serif;
+    color: var(--er-gold-bright);
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 12px rgba(200,164,77,0.25);
+}
+
+.er-rule {
+    height: 1px; border: 0; margin: 1.25rem 0;
+    background: linear-gradient(to right, transparent, var(--er-gold), transparent);
+}
+
+.er-link { color: var(--er-gold); text-decoration: none; transition: color .15s; }
+.er-link:hover { color: var(--er-gold-bright); text-decoration: underline; }
+
+.er-btn {
+    display: inline-block; font-family: 'Cinzel', serif; font-size: 0.82rem;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 0.6rem 1.3rem;
+    border-radius: 0.2rem; border: 1px solid var(--er-gold); color: var(--er-gold-bright);
+    background: transparent; cursor: pointer; transition: all .15s; text-decoration: none;
+}
+.er-btn:hover { background: rgba(200,164,77,0.12); }
+.er-btn-gold {
+    background: linear-gradient(180deg, #d8b25a, #a8832f); color: #1a140a;
+    border-color: #e7cd84; font-weight: 600;
+}
+.er-btn-gold:hover { background: linear-gradient(180deg, #e7c878, #bb9436); }
+.er-btn-danger { border-color: var(--er-danger); color: #e0a59c; }
+.er-btn-danger:hover { background: rgba(156,48,36,0.18); }
+
+.er-label {
+    display: block; font-family: 'Cinzel', serif; font-size: 0.78rem;
+    letter-spacing: 0.05em; color: var(--er-gold); margin-bottom: 0.35rem; text-transform: uppercase;
+}
+.er-input {
+    width: 100%; background-color: #100d08; border: 1px solid var(--er-border);
+    border-radius: 0.2rem; color: var(--er-text); padding: 0.55rem 0.7rem;
+    font-family: 'EB Garamond', serif; font-size: 1rem;
+}
+.er-input:focus {
+    outline: none; border-color: var(--er-gold); box-shadow: 0 0 0 2px rgba(200,164,77,0.2);
+}
+
+.er-boss-card {
+    display: block; height: 100%; text-decoration: none; color: var(--er-text);
+    background: linear-gradient(180deg, var(--er-surface-2), var(--er-surface));
+    border: 1px solid var(--er-border); border-radius: 0.25rem; padding: 1.1rem 1.25rem; transition: all .18s;
+}
+.er-boss-card:hover {
+    border-color: var(--er-gold); transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 18px rgba(200,164,77,0.1);
+}
+.er-boss-name { font-family: 'Cinzel', serif; color: var(--er-gold-bright); font-size: 1.1rem; margin-bottom: 0.4rem; }
+.er-region-tag {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--er-gold);
+    border: 1px solid var(--er-border); border-radius: 999px; padding: 0.1rem 0.6rem; margin-bottom: 0.5rem;
+}
+.er-stat { color: var(--er-text-dim); font-size: 0.9rem; }
+.er-stat strong { color: var(--er-text); }
+
+.er-nav { background: linear-gradient(180deg, #15110a, #0d0b07); border-bottom: 1px solid var(--er-border); }
+.er-nav-link {
+    font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.06em;
+    color: var(--er-text-dim); text-decoration: none; padding: 0.4rem 0.2rem;
+    border-bottom: 2px solid transparent; transition: color .15s;
+}
+.er-nav-link:hover { color: var(--er-gold-bright); }
+.er-nav-link.active { color: var(--er-gold-bright); border-bottom-color: var(--er-gold); }
+
+.er-flash {
+    background: rgba(63,107,58,0.15); border: 1px solid #5f7e4f; color: #cfe3bf;
+    padding: 0.75rem 1rem; border-radius: 0.2rem; font-family: 'Cinzel', serif;
+    font-size: 0.85rem; letter-spacing: 0.03em;
+}
+.er-errors {
+    background: rgba(156,48,36,0.12); border: 1px solid var(--er-danger);
+    color: #e2ab9f; padding: 0.75rem 1rem; border-radius: 0.2rem;
+}
+.er-footer {
+    border-top: 1px solid var(--er-border); color: var(--er-text-dim); font-size: 0.8rem;
+    text-align: center; padding: 1.5rem 1rem; font-family: 'Cinzel', serif; letter-spacing: 0.05em;
+}
+
+/* читаемая пагинация на тёмном фоне */
+.er-pagination a, .er-pagination span { color: var(--er-text-dim) !important; }
+.er-pagination a:hover { color: var(--er-gold-bright) !important; }
+/* ============================================================
+   БЛОГ — статьи, комментарии, лайки, аватары
+   ============================================================ */
+[x-cloak] { display: none !important; }
+
+.er-article-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    color: var(--er-text-dim);
+    font-size: 0.85rem;
+}
+
+.er-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--er-surface-2);
+    color: var(--er-gold);
+    font-family: 'Cinzel', serif;
+    overflow: hidden;
+    border: 1px solid var(--er-border);
+    flex-shrink: 0;
+}
+.er-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.er-avatar-sm { width: 28px; height: 28px; font-size: 0.8rem; }
+
+.er-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: 1px solid var(--er-border);
+    color: var(--er-text-dim);
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    transition: all 0.15s ease;
+}
+.er-like-btn:hover { border-color: var(--er-gold); color: var(--er-gold-bright); }
+.er-like-btn.liked { border-color: #9c3024; color: #e0807a; background: rgba(156,48,36,0.12); }
+
+.er-comment {
+    border-left: 2px solid var(--er-border);
+    padding: 0.6rem 0 0.6rem 1rem;
+    margin-top: 0.75rem;
+}
+.er-comment-head { display: flex; align-items: center; gap: 0.5rem; }
+.er-comment-actions { display: flex; align-items: center; gap: 1rem; margin-top: 0.2rem; }
+.er-comment-btn {
+    background: none; border: none; cursor: pointer; padding: 0;
+    color: var(--er-text-dim); font-size: 0.78rem;
+}
+.er-comment-btn:hover { color: var(--er-gold-bright); }
+.er-comment-children { margin-left: 0.5rem; }
